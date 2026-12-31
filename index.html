@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0c1116">
+<title>Pedir um vídeo para os Stories</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--fundo:#0c1116;--campo:#161e26;--linha:#2d3944;--luz:#f3efe8;--meio:#a9b4bd;--laranja:#ff9147;--azul:#6cc3e0;--erro:#ff8f85}
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;background:var(--fundo);color:var(--luz);font:500 17px/1.5 Montserrat,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+main{max-width:600px;margin:0 auto;padding:clamp(36px,8vh,84px) max(20px,env(safe-area-inset-right)) calc(48px + env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left))}
+h1{font-weight:800;font-size:clamp(38px,11vw,58px);line-height:1.02;letter-spacing:-.035em;margin:0 0 16px;text-wrap:balance}
+.abre{font-size:18px;color:var(--meio);margin:0 0 44px;max-width:34ch}
+h2,.h2{display:block;font-weight:800;font-size:23px;line-height:1.2;letter-spacing:-.015em;margin:0 0 6px}
+.dica{font-size:15px;color:var(--meio);margin:0 0 14px}
+section{margin:0 0 40px}
+a{color:var(--azul);font-weight:600;text-underline-offset:4px}
+input,textarea{width:100%;background:none;border:0;color:inherit;font:inherit;display:block}
+input::placeholder,textarea::placeholder{color:#84919b;opacity:1}
+.campo{background:var(--campo);border:1px solid var(--linha);border-radius:16px;transition:border-color .15s}
+.campo:focus-within{border-color:var(--laranja)}
+.campo input{min-height:58px;padding:0 18px;border-radius:16px}input:focus,textarea:focus{outline:0}
+textarea{min-height:190px;padding:18px;resize:none;field-sizing:content;max-height:60vh}
+button{font:600 16px Montserrat,system-ui,sans-serif;cursor:pointer;border:0;border-radius:12px;min-height:48px;padding:0 18px;color:var(--luz);background:#26323d;display:inline-flex;align-items:center;justify-content:center;gap:10px}
+button:hover{background:#30404d}button:focus-visible,a:focus-visible{outline:3px solid var(--azul);outline-offset:3px}
+button svg{width:20px;height:20px;flex:none}
+
+.enviar{width:100%;min-height:62px;border-radius:16px;background:#fff;color:#0c1116;font-size:19px;font-weight:800;letter-spacing:-.01em}
+.enviar:hover{background:#dfe4e8}.enviar:disabled{opacity:.55;cursor:default}
+#msg{min-height:26px;margin:16px 0 0;color:var(--meio)}#msg.e{color:var(--erro);font-weight:600}
+#fim dl{margin:0 0 36px;border-top:1px solid var(--linha)}#fim div.r{padding:16px 0;border-bottom:1px solid var(--linha)}dt{font-size:15px;color:var(--meio)}dd{margin:2px 0 0;font-size:20px;font-weight:600;overflow-wrap:anywhere}
+#fim .dica{font-size:17px;margin-bottom:24px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<form id="f" novalidate>
+  <h1>O que você quer no seu vídeo?</h1>
+  <p class="abre">Suba os clipes no Drive e conte aqui como ele deve ficar.</p>
+  <section>
+    <label class="h2" for="pasta">Pasta dos clipes</label>
+    <p class="dica" id="dp">O nome da pasta que você criou no Drive, igual está lá. <a id="entrada" target="_blank" rel="noopener" hidden>Abrir o Drive</a></p>
+    <div class="campo"><input id="pasta" maxlength="120" autocomplete="off" autocapitalize="sentences" enterkeyhint="next" placeholder="Ana - Louvor de domingo" aria-describedby="dp"></div>
+  </section>
+  <section>
+    <label class="h2" for="texto">Seu prompt</label>
+    <div class="campo">
+      <textarea id="texto" maxlength="4000" placeholder="Escreva o seu prompt colocando a duração do vídeo e as outras informações necessárias."></textarea>
+    </div>
+  </section>
+  <button class="enviar" id="env">Enviar prompt</button>
+  <p id="msg" role="status" aria-live="polite"></p>
+</form>
+<div id="fim" hidden>
+  <h1 id="fh" tabindex="-1" style="outline:0">Prompt enviado</h1>
+  <p class="abre">Confira se todos os clipes terminaram de subir no Drive.</p>
+  <dl><div class="r"><dt>Pasta dos clipes</dt><dd id="fp"></dd></div><div class="r"><dt>Onde o vídeo vai aparecer</dt><dd><a id="prontos" target="_blank" rel="noopener">2 - Prontos</a></dd></div></dl>
+  <p class="dica">Quer mudar algo depois de ver o vídeo? Mande outro prompt com o mesmo nome de pasta.</p>
+  <button class="enviar" id="outro">Enviar outro prompt</button>
+</div>
+</main>
+<script>
+const API = 'https://script.google.com/macros/s/AKfycbx_XfgkeuzANok86wfS8ikKBA59ze8zygH9ugnVhHu03bdidXhMjhg0d3x_mdYrV0ScDg/exec', $ = i => document.getElementById(i);
+let k = new URLSearchParams(location.hash.slice(1)).get('k');
+try { if (k) localStorage.k = k; else k = localStorage.k; } catch (e) {}
+let id = null, enviando = false;
+const show = (i, v) => { $(i).hidden = !v; };
+function aviso(t, erro) { $('msg').textContent = t || ''; $('msg').className = erro ? 'e' : ''; }
+// sem cookies de propósito: com várias contas do Google no aparelho, o endereço do Google falha
+async function chama(d, tentativas) {
+  for (let n = 1; ; n++) {
+    try {
+      const r = await fetch(API, { method: 'POST', credentials: 'omit', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ k, ...d }) });
+      if (!r.ok) throw new Error('http'); return await r.json();
+    } catch (e) { if (n >= tentativas) throw new Error('Não consegui enviar. Veja a internet e toque em Enviar de novo; seu prompt continua aqui.'); await new Promise(r => setTimeout(r, 1500 * n)); }
+  }
+}
+$('pasta').oninput = $('texto').oninput = () => { id = null; };
+$('f').onsubmit = async e => {
+  e.preventDefault(); if (enviando) return;
+  const pasta = $('pasta').value.trim(), texto = $('texto').value.trim();
+  if (!pasta) { $('pasta').focus(); return aviso('Escreva o nome da pasta que você criou no Drive.', true); }
+  if (!texto) { $('texto').focus(); return aviso('Escreva o seu prompt.', true); }
+  enviando = true; $('env').disabled = true; $('env').textContent = 'Enviando…'; aviso(); id = id || Array.from(crypto.getRandomValues(new Uint8Array(12)), b => b.toString(16).padStart(2, '0')).join('');
+  try {
+    const r = await chama({ acao: 'pedido', id, pasta, texto }, 3);
+    if (!r.ok) throw new Error(r.erro || 'Não deu certo. Tente de novo.');
+    $('fp').textContent = pasta; $('f').hidden = true; $('fim').hidden = false; scrollTo(0, 0); $('fh').focus();
+  } catch (x) { aviso(x.message, true); }
+  enviando = false; $('env').disabled = false; $('env').textContent = 'Enviar prompt';
+};
+$('outro').onclick = () => { $('pasta').value = $('texto').value = ''; id = null; aviso(); $('fim').hidden = true; $('f').hidden = false; scrollTo(0, 0); $('pasta').focus(); };
+onbeforeunload = e => { if (enviando) { e.preventDefault(); e.returnValue = ''; } };
+if (!k) { aviso('Falta a chave no link. Abra o link completo que você recebeu.', true); $('env').disabled = true; }
+else chama({ acao: 'pastas' }, 2).then(r => { if (r.chave === false) { aviso(r.erro, true); $('env').disabled = true; return; } if (r.entrada) { $('entrada').href = r.entrada; show('entrada', true); $('prontos').href = r.prontos; } }).catch(() => {});
+</script>
+</body>
+</html>
