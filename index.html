@@ -44,6 +44,17 @@ button svg{width:20px;height:20px;flex:none}
 #fim dl{margin:0 0 36px;border-top:1px solid var(--linha)}#fim div.r{padding:16px 0;border-bottom:1px solid var(--linha)}dt{font-size:15px;color:var(--meio)}dd{margin:2px 0 0;font-size:20px;font-weight:600;overflow-wrap:anywhere}
 #fim .dica{font-size:17px;margin-bottom:24px}
 [hidden]{display:none!important}
+.tipos{display:flex;flex-wrap:wrap;gap:10px;border:0;padding:0;margin:14px 0 0}
+.tipos label{position:relative;display:flex}.tipos input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.tipos span{display:flex;align-items:center;min-height:48px;padding:0 18px;border:1px solid var(--linha);border-radius:12px;background:var(--campo);font-weight:600}
+.tipos input:checked+span{background:var(--laranja);border-color:var(--laranja);color:#0c1116}.tipos input:focus-visible+span{outline:3px solid var(--azul);outline-offset:3px}
+fieldset{border:0;padding:0;margin:0 0 40px;min-width:0}legend{padding:0}
+textarea.curta{min-height:104px}.seg{display:flex;align-items:center;max-width:220px;padding-right:18px}.seg span{color:var(--meio)}
+#meus{margin:0 0 44px}#meus ul{list-style:none;margin:0;padding:0}#meus li{padding:16px 0;border-top:1px solid var(--linha)}#meus li:last-child{border-bottom:1px solid var(--linha)}
+#meus .l{display:flex;justify-content:space-between;align-items:baseline;gap:14px}#meus .n{font-weight:600;overflow-wrap:anywhere}#meus .p{font-weight:800;font-size:23px;font-variant-numeric:tabular-nums}
+#meus progress{display:block;width:100%;height:8px;margin:10px 0 8px;border:0;border-radius:4px;overflow:hidden;background:#26323d;appearance:none;-webkit-appearance:none}
+#meus progress::-webkit-progress-bar{background:#26323d}#meus progress::-webkit-progress-value{background:var(--laranja);transition:width .6s}#meus progress::-moz-progress-bar{background:var(--laranja)}
+#meus .e{font-size:15px;color:var(--meio)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -52,10 +63,49 @@ button svg{width:20px;height:20px;flex:none}
 <form id="f" novalidate>
   <h1>O que você quer no seu vídeo?</h1>
   <p class="abre">Suba os clipes no Drive e conte aqui como ele deve ficar.</p>
+  <div id="v1"><section id="meus" hidden><h2 style="margin-bottom:14px">Seus pedidos</h2><ul></ul></section></div>
   <section>
     <label class="h2" for="pasta">Pasta dos clipes</label>
     <p class="dica" id="dp">O nome da pasta que você criou no Drive, igual está lá. <a id="entrada" target="_blank" rel="noopener" hidden>Abrir o Drive</a></p>
     <div class="campo"><input id="pasta" maxlength="120" autocomplete="off" autocapitalize="sentences" enterkeyhint="next" placeholder="Ana - Louvor de domingo" aria-describedby="dp"></div>
+  </section>
+  <fieldset>
+    <legend class="h2">O vídeo é de quê?</legend>
+    <div class="tipos"><label><input type="radio" name="tipo" value="louvor"><span>Louvor</span></label><label><input type="radio" name="tipo" value="palavra"><span>Palavra</span></label><label><input type="radio" name="tipo" value="comunhao"><span>Comunhão</span></label><label><input type="radio" name="tipo" value="chamada"><span>Chamada</span></label><label><input type="radio" name="tipo" value="outro"><span>Outro</span></label></div>
+  </fieldset>
+  <section data-t="louvor palavra comunhao chamada outro" hidden>
+    <label class="h2" for="dur">Duração máxima</label>
+    <div class="campo seg" style="margin-top:14px"><input id="dur" inputmode="numeric" maxlength="3" autocomplete="off" placeholder="23"><span>segundos</span></div>
+  </section>
+  <section data-t="louvor" hidden>
+    <label class="h2" for="letra">Letra do trecho</label>
+    <p class="dica" id="d-letra">Escreva os versos que ela ou ele canta, na ordem.</p>
+    <div class="campo"><textarea class="curta" id="letra" maxlength="800" placeholder="Um verso por linha" aria-describedby="d-letra"></textarea></div>
+  </section>
+  <section data-t="palavra" hidden>
+    <label class="h2" for="fala">Que parte da fala você quer?</label>
+    <p class="dica" id="d-fala">A frase que começa e a que termina, ou o assunto.</p>
+    <div class="campo"><textarea class="curta" id="fala" maxlength="800" aria-describedby="d-fala"></textarea></div>
+  </section>
+  <section data-t="comunhao" hidden>
+    <label class="h2" for="frase">Frase na tela</label>
+    <p class="dica" id="d-frase">O texto que aparece no vídeo.</p>
+    <div class="campo"><input id="frase" maxlength="200" autocomplete="off" placeholder="Um só coração" aria-describedby="d-frase"></div>
+  </section>
+  <section data-t="chamada" hidden>
+    <label class="h2" for="dados">O que não pode faltar</label>
+    <p class="dica" id="d-dados">Dia, horário e local do convite.</p>
+    <div class="campo"><input id="dados" maxlength="300" autocomplete="off" placeholder="Domingo, 19h, na igreja" aria-describedby="d-dados"></div>
+  </section>
+  <section data-t="louvor palavra comunhao chamada" hidden>
+    <label class="h2" for="dest">Palavras em destaque</label>
+    <p class="dica" id="d-dest">Opcional. Elas aparecem maiores na tela.</p>
+    <div class="campo"><input id="dest" maxlength="200" autocomplete="off" placeholder="promessas, amor" aria-describedby="d-dest"></div>
+  </section>
+  <section data-t="louvor palavra chamada" hidden>
+    <label class="h2" for="trecho">Onde está esse trecho?</label>
+    <p class="dica" id="d-trecho">Opcional. Dizer o clipe e a parte deixa o vídeo pronto mais rápido.</p>
+    <div class="campo"><input id="trecho" maxlength="200" autocomplete="off" placeholder="Clipe C3663, logo no começo" aria-describedby="d-trecho"></div>
   </section>
   <section>
     <h2>Transições</h2>
@@ -90,13 +140,8 @@ button svg{width:20px;height:20px;flex:none}
   <section>
     <label class="h2" for="texto">Seu prompt</label>
     <div class="campo">
-      <textarea id="texto" maxlength="3700" placeholder="Escreva o seu prompt colocando a duração do vídeo e as outras informações necessárias."></textarea>
+      <textarea id="texto" maxlength="1800" placeholder="Escreva o seu prompt com os efeitos que você escolheu e as outras informações necessárias."></textarea>
     </div>
-  </section>
-  <section>
-    <label class="h2" for="trecho">Onde está o trecho principal?</label>
-    <p class="dica" id="dt">Se tiver canto ou fala, diga em qual clipe e em que parte. Pode deixar em branco, mas assim o vídeo sai mais rápido.</p>
-    <div class="campo"><input id="trecho" maxlength="200" autocomplete="off" placeholder="Clipe C3663, logo no começo" aria-describedby="dt"></div>
   </section>
   <button class="enviar" id="env">Enviar prompt</button>
   <p id="msg" role="status" aria-live="polite"></p>
@@ -104,6 +149,7 @@ button svg{width:20px;height:20px;flex:none}
 <div id="fim" hidden>
   <h1 id="fh" tabindex="-1" style="outline:0">Prompt enviado</h1>
   <p class="abre">Confira se todos os clipes terminaram de subir no Drive.</p>
+  <div id="v2"></div>
   <dl><div class="r"><dt>Pasta dos clipes</dt><dd id="fp"></dd></div><div class="r"><dt>Onde o vídeo vai aparecer</dt><dd><a id="prontos" target="_blank" rel="noopener">2 - Prontos</a></dd></div></dl>
   <p class="dica">Quer mudar algo depois de ver o vídeo? Mande outro prompt com o mesmo nome de pasta.</p>
   <button class="enviar" id="outro">Enviar outro prompt</button>
@@ -127,21 +173,49 @@ async function chama(d, tentativas) {
     } catch (e) { if (n >= tentativas) throw new Error('Não consegui enviar. Veja a internet e toque em Enviar de novo; seu prompt continua aqui.'); await new Promise(r => setTimeout(r, 1500 * n)); }
   }
 }
-$('pasta').oninput = $('trecho').oninput = $('texto').oninput = () => { id = null; };
+const tipo = () => (document.querySelector('[name=tipo]:checked') || {}).value, NOME = { louvor: 'Louvor', palavra: 'Palavra', comunhao: 'Comunhão', chamada: 'Chamada', outro: 'Outro' };
+// cada campo só entra no prompt se estiver aparecendo para aquele tipo de vídeo
+const CAMPOS = [['dur', 'Duração máxima', ' segundos'], ['letra', 'Letra do trecho'], ['fala', 'Parte da fala'], ['frase', 'Frase na tela'], ['dados', 'Não pode faltar'], ['dest', 'Palavras em destaque'], ['trecho', 'Onde está o trecho']];
+const val = i => $(i).closest('section').hidden ? '' : $(i).value.trim();
+const mudaTipo = () => document.querySelectorAll('[data-t]').forEach(s => { s.hidden = !tipo() || !s.dataset.t.split(' ').includes(tipo()); });
+$('f').oninput = () => { id = null; mudaTipo(); }; mudaTipo();
+const monta = t => ['Tipo: ' + NOME[tipo()], ...CAMPOS.filter(c => val(c[0])).map(c => c[1] + ': ' + (val(c[0]).includes('\n') ? '\n' : '') + val(c[0]) + (c[2] || ''))].join('\n') + (t ? '\n\nPrompt: ' + t : '');
+// andamento: guarda neste aparelho os últimos pedidos e pergunta a porcentagem enquanto a página está aberta
+const ETAPA = { fila: 'Na fila, esperando a edição começar', preparando: 'Preparando os clipes', analisando: 'Escolhendo os melhores trechos', montando: 'Montando o vídeo', finalizando: 'Finalizando em alta qualidade', pronto: 'Pronto. Já está na pasta 2 - Prontos', problema: 'Parou por um problema. Fale com quem cuida dos Stories' };
+let meus = []; try { meus = JSON.parse(localStorage.meus || '[]').filter(m => Date.now() - m.t < 6048e5 && !(m.fim && Date.now() - m.fim > 864e5)); } catch (e) {}
+const guarda = () => { try { localStorage.meus = JSON.stringify(meus); } catch (e) {} };
+function pintaMeus() {
+  show('meus', meus.length); const ul = $('meus').querySelector('ul');
+  meus.forEach((m, i) => { let li = ul.children[i]; if (!li) { li = document.createElement('li'); li.innerHTML = '<div class="l"><span class="n"></span><span class="p"></span></div><progress max="100"></progress><div class="e"></div>'; ul.append(li); }
+    const [n, p, b, e] = [li.querySelector('.n'), li.querySelector('.p'), li.querySelector('progress'), li.querySelector('.e')]; n.textContent = m.pasta; p.textContent = (m.p || 0) + '%'; b.value = m.p || 0; b.setAttribute('aria-label', 'Andamento de ' + m.pasta); e.textContent = ETAPA[m.etapa] || ETAPA.fila; });
+  while (ul.children.length > meus.length) ul.lastChild.remove();
+}
+let relogio;
+async function pergunta() {
+  clearTimeout(relogio); const falta = meus.filter(m => m.etapa !== 'pronto');
+  if (!falta.length || document.hidden) return;
+  try { const r = await chama({ acao: 'andamento', ids: falta.map(m => m.id) }, 1); if (r.pedidos) { falta.forEach(m => { const v = r.pedidos[m.id]; if (v) { m.p = v.p; m.etapa = v.etapa; if (v.etapa === 'pronto') m.fim = Date.now(); } }); guarda(); pintaMeus(); } } catch (e) {}
+  clearTimeout(relogio); relogio = setTimeout(pergunta, 15000);
+}
+document.addEventListener('visibilitychange', pergunta);
 $('f').onsubmit = async e => {
   e.preventDefault(); if (enviando) return;
   const pasta = $('pasta').value.trim(), texto = $('texto').value.trim();
   if (!pasta) { $('pasta').focus(); return aviso('Escreva o nome da pasta que você criou no Drive.', true); }
-  if (!texto) { $('texto').focus(); return aviso('Escreva o seu prompt.', true); }
+  if (!tipo()) { document.querySelector('[name=tipo]').focus(); return aviso('Marque de que é o vídeo.', true); }
+  if (!/^[1-9]\d*$/.test(val('dur'))) { $('dur').focus(); return aviso('Escreva a duração máxima em segundos, só o número.', true); }
+  for (const [i, m] of [['letra', 'Escreva a letra do trecho.'], ['fala', 'Escreva que parte da fala você quer.'], ['frase', 'Escreva a frase que aparece na tela.']]) if (!$(i).closest('section').hidden && !val(i)) { $(i).focus(); return aviso(m, true); }
+  if (!texto && tipo() === 'outro') { $('texto').focus(); return aviso('Escreva o seu prompt.', true); }
   enviando = true; $('env').disabled = true; $('env').textContent = 'Enviando…'; aviso(); id = id || Array.from(crypto.getRandomValues(new Uint8Array(12)), b => b.toString(16).padStart(2, '0')).join('');
   try {
-    const r = await chama({ acao: 'pedido', id, pasta, texto: $('trecho').value.trim() ? texto + '\n\nTrecho principal: ' + $('trecho').value.trim() : texto }, 3);
+    const r = await chama({ acao: 'pedido', id, pasta, texto: monta(texto) }, 3);
     if (!r.ok) throw new Error(r.erro || 'Não deu certo. Tente de novo.');
+    meus.unshift({ id, pasta, t: Date.now(), p: 0, etapa: 'fila' }); meus = meus.slice(0, 5); guarda(); $('v2').append($('meus')); pintaMeus(); relogio = setTimeout(pergunta, 5000);
     $('fp').textContent = pasta; $('f').hidden = true; $('fim').hidden = false; scrollTo(0, 0); $('fh').focus();
   } catch (x) { aviso(x.message, true); }
   enviando = false; $('env').disabled = false; $('env').textContent = 'Enviar prompt';
 };
-$('outro').onclick = () => { $('pasta').value = $('texto').value = $('trecho').value = ''; id = null; aviso(); $('fim').hidden = true; $('f').hidden = false; scrollTo(0, 0); $('pasta').focus(); };
+$('outro').onclick = () => { $('f').reset(); mudaTipo(); $('v1').append($('meus')); id = null; aviso(); $('fim').hidden = true; $('f').hidden = false; scrollTo(0, 0); $('pasta').focus(); };
 const am = [...document.querySelectorAll('.amostras .ver')];
 am.forEach(b => b.onclick = () => { const m = $('maior'), v = m.firstChild; v.src = b.firstChild.src; v.poster = b.firstChild.poster; m.children[1].textContent = b.nextSibling.textContent; m.showModal(); v.play().catch(() => {}); });
 $('maior').onclick = () => $('maior').close(); $('maior').onclose = () => $('maior').firstChild.pause();
@@ -158,7 +232,7 @@ document.querySelectorAll('.copia').forEach(b => b.onclick = async () => {
 });
 onbeforeunload = e => { if (enviando) { e.preventDefault(); e.returnValue = ''; } };
 if (!k) { aviso('Falta a chave no link. Abra o link completo que você recebeu.', true); $('env').disabled = true; }
-else chama({ acao: 'pastas' }, 2).then(r => { if (r.chave === false) { aviso(r.erro, true); $('env').disabled = true; return; } if (r.entrada) { $('entrada').href = r.entrada; show('entrada', true); $('prontos').href = r.prontos; } }).catch(() => {});
+else pintaMeus(), pergunta(), chama({ acao: 'pastas' }, 2).then(r => { if (r.chave === false) { aviso(r.erro, true); $('env').disabled = true; return; } if (r.entrada) { $('entrada').href = r.entrada; show('entrada', true); $('prontos').href = r.prontos; } }).catch(() => {});
 </script>
 </body>
 </html>
