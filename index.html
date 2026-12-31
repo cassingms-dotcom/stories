@@ -10,28 +10,37 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--fundo:#0c1116;--campo:#161e26;--linha:#2d3944;--luz:#f3efe8;--meio:#a9b4bd;--laranja:#ff9147;--azul:#6cc3e0;--erro:#ff8f85}
+:root{color-scheme:dark;--fundo:#0c1116;--campo:#161e26;--linha:#2d3944;--borda:#62727f;--luz:#f3efe8;--meio:#a9b4bd;--laranja:#ff9147;--azul:#6cc3e0;--erro:#ff8f85}
 *{box-sizing:border-box}
 body{margin:0;min-height:100svh;background:var(--fundo);color:var(--luz);font:500 17px/1.5 Montserrat,system-ui,sans-serif;-webkit-text-size-adjust:100%}
-main{max-width:600px;margin:0 auto;padding:clamp(36px,8vh,84px) max(20px,env(safe-area-inset-right)) calc(48px + env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left))}
+main{max-width:600px;margin:0 auto;padding:clamp(20px,4vh,44px) max(20px,env(safe-area-inset-right)) calc(48px + env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left))}
 h1{font-weight:800;font-size:clamp(38px,11vw,58px);line-height:1.02;letter-spacing:-.035em;margin:0 0 16px;text-wrap:balance}
 .abre{font-size:18px;color:var(--meio);margin:0 0 44px;max-width:34ch}
 h2,.h2{display:block;font-weight:800;font-size:23px;line-height:1.2;letter-spacing:-.015em;margin:0 0 6px}
 .dica{font-size:15px;color:var(--meio);margin:0 0 14px}
-section{margin:0 0 40px}
+section{margin:0 0 48px}
 a{color:var(--azul);font-weight:600;text-underline-offset:4px}
 input,textarea{width:100%;background:none;border:0;color:inherit;font:inherit;display:block}
 input::placeholder,textarea::placeholder{color:#84919b;opacity:1}
-.campo{background:var(--campo);border:1px solid var(--linha);border-radius:16px;transition:border-color .15s}
-.campo:focus-within{border-color:var(--laranja)}
+.campo{background:var(--campo);border:1px solid var(--borda);border-radius:16px;transition:border-color .15s}
+.campo:hover{border-color:var(--meio)}.campo:focus-within{border-color:var(--laranja);box-shadow:0 0 0 1px var(--laranja)}.campo.ruim{border-color:var(--erro);box-shadow:0 0 0 1px var(--erro)}.campo.para{opacity:.55}
+.falta{margin:8px 0 0;color:var(--erro);font-size:15px;font-weight:600}
 .campo input{min-height:58px;padding:0 18px;border-radius:16px}input:focus,textarea:focus{outline:0}
 textarea{min-height:190px;padding:18px;resize:none;field-sizing:content;max-height:60vh}
 button{font:600 16px Montserrat,system-ui,sans-serif;cursor:pointer;border:0;border-radius:12px;min-height:48px;padding:0 18px;color:var(--luz);background:#26323d;display:inline-flex;align-items:center;justify-content:center;gap:10px}
-button:hover{background:#30404d}button:focus-visible,a:focus-visible{outline:3px solid var(--azul);outline-offset:3px}
+a:hover{color:#a5dcf0}button:hover{background:#30404d}button:active{transform:scale(.98)}button:focus-visible,a:focus-visible{outline:3px solid var(--azul);outline-offset:3px}
 button svg{width:20px;height:20px;flex:none}
 
 .enviar{width:100%;min-height:62px;border-radius:16px;background:#fff;color:#0c1116;font-size:19px;font-weight:800;letter-spacing:-.01em}
 .enviar:hover{background:#dfe4e8}.enviar:disabled{opacity:.55;cursor:default}
+.enviar[aria-busy=true]::before{content:"";width:20px;height:20px;border:3px solid #0c111640;border-top-color:#0c1116;border-radius:50%;animation:gira .8s linear infinite}@keyframes gira{to{transform:rotate(1turn)}}
+.pastas{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 clamp(32px,6vh,52px)}
+.pastas a{display:flex;align-items:center;gap:12px;min-height:64px;padding:10px 14px;border:1px solid var(--borda);border-radius:14px;background:var(--campo);color:var(--luz);text-decoration:none;line-height:1.25;transition:border-color .15s,background .15s}
+.pastas a[href]:hover{border-color:var(--luz);background:#1f2a34}.pastas a:not([href]){opacity:.6}
+.pastas svg{width:24px;height:24px;flex:none;color:var(--azul)}.pastas small{display:block;font-size:14px;font-weight:500;color:var(--meio)}
+#ep{grid-column:1/-1;margin:0;font-size:15px;color:var(--erro)}#ep button{min-height:44px;margin-left:8px}
+.marca{display:flex;align-items:center;gap:12px;min-height:48px;margin-top:6px;cursor:pointer;font-weight:600}.marca input{width:24px;height:24px;flex:none;margin:0;accent-color:var(--laranja);cursor:pointer}.marca input:focus-visible{outline:3px solid var(--azul);outline-offset:3px}
+#meus .a{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:12px}#meus .a a,#meus .a button{display:inline-flex;align-items:center;min-height:44px;font-size:15px}#meus .a a{padding-right:10px}
 .amostras{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 10px;margin:14px 0 0;padding:0;list-style:none}
 .amostras .ver{display:block;width:100%;min-height:0;padding:0;background:none;border-radius:10px}
 .amostras video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:10px;background:var(--campo)}
@@ -46,36 +55,43 @@ button svg{width:20px;height:20px;flex:none}
 [hidden]{display:none!important}
 .tipos{display:flex;flex-wrap:wrap;gap:10px;border:0;padding:0;margin:14px 0 0}
 .tipos label{position:relative;display:flex}.tipos input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
-.tipos span{display:flex;align-items:center;min-height:48px;padding:0 18px;border:1px solid var(--linha);border-radius:12px;background:var(--campo);font-weight:600}
+.tipos span{display:flex;align-items:center;min-height:48px;padding:0 18px;border:1px solid var(--borda);border-radius:12px;background:var(--campo);font-weight:600;transition:border-color .15s,background .15s}
+.tipos input:hover+span{border-color:var(--luz)}
 .tipos input:checked+span{background:var(--laranja);border-color:var(--laranja);color:#0c1116}.tipos input:focus-visible+span{outline:3px solid var(--azul);outline-offset:3px}
-fieldset{border:0;padding:0;margin:0 0 40px;min-width:0}legend{padding:0}
+fieldset{border:0;padding:0;margin:0 0 48px;min-width:0}legend{padding:0}
 textarea.curta{min-height:104px}.seg{display:flex;align-items:center;max-width:220px;padding-right:18px}.seg span{color:var(--meio)}
 #meus{margin:0 0 44px}#meus ul{list-style:none;margin:0;padding:0}#meus li{padding:16px 0;border-top:1px solid var(--linha)}#meus li:last-child{border-bottom:1px solid var(--linha)}
 #meus .l{display:flex;justify-content:space-between;align-items:baseline;gap:14px}#meus .n{font-weight:600;overflow-wrap:anywhere}#meus .p{font-weight:800;font-size:23px;font-variant-numeric:tabular-nums}
 #meus progress{display:block;width:100%;height:8px;margin:10px 0 8px;border:0;border-radius:4px;overflow:hidden;background:#26323d;appearance:none;-webkit-appearance:none}
 #meus progress::-webkit-progress-bar{background:#26323d}#meus progress::-webkit-progress-value{background:var(--laranja);transition:width .6s}#meus progress::-moz-progress-bar{background:var(--laranja)}
 #meus .e{font-size:15px;color:var(--meio)}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}.enviar::before{animation-duration:3s!important}}
 </style>
 </head>
 <body>
 <main>
+<nav class="pastas" aria-label="Pastas do Drive">
+  <a id="entrada" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M12 16v-5m-2 2 2-2 2 2"/></svg><span>1 - Entrada<small>Subir os clipes</small></span></a>
+  <a id="prontos0" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="m9 13 2 2 4-4"/></svg><span>2 - Prontos<small>Ver os vídeos</small></span></a>
+  <p id="ep" role="status" hidden>As pastas não carregaram.<button type="button" id="denovo">Tentar de novo</button></p>
+</nav>
 <form id="f" novalidate>
   <h1>O que você quer no seu vídeo?</h1>
-  <p class="abre">Suba os clipes no Drive e conte aqui como ele deve ficar.</p>
-  <div id="v1"><section id="meus" hidden><h2 style="margin-bottom:14px">Seus pedidos</h2><ul></ul></section></div>
+  <p class="abre">Suba os clipes na pasta de entrada e conte aqui como ele deve ficar.</p>
+  <div id="v1"><section id="meus" hidden><h2 id="mh" tabindex="-1" style="outline:0">Seus pedidos</h2><p class="dica">Só aparecem neste aparelho.</p><ul></ul></section></div>
   <section>
     <label class="h2" for="pasta">Pasta dos clipes</label>
-    <p class="dica" id="dp">O nome da pasta que você criou no Drive, igual está lá. <a id="entrada" target="_blank" rel="noopener" hidden>Abrir o Drive</a></p>
-    <div class="campo"><input id="pasta" maxlength="120" autocomplete="off" autocapitalize="sentences" enterkeyhint="next" placeholder="Ana - Louvor de domingo" aria-describedby="dp"></div>
+    <p class="dica" id="dp">O nome da pasta que você criou no Drive, igual está lá.</p>
+    <div class="campo"><input id="pasta" maxlength="120" autocomplete="off" autocapitalize="sentences" enterkeyhint="next" placeholder="Seu nome - Nome do vídeo" aria-describedby="dp"></div>
   </section>
   <fieldset>
     <legend class="h2">O vídeo é de quê?</legend>
     <div class="tipos"><label><input type="radio" name="tipo" value="louvor"><span>Louvor</span></label><label><input type="radio" name="tipo" value="palavra"><span>Palavra</span></label><label><input type="radio" name="tipo" value="comunhao"><span>Comunhão</span></label><label><input type="radio" name="tipo" value="chamada"><span>Chamada</span></label><label><input type="radio" name="tipo" value="outro"><span>Outro</span></label></div>
   </fieldset>
-  <section data-t="louvor palavra comunhao chamada outro" hidden>
+  <section>
     <label class="h2" for="dur">Duração máxima</label>
-    <div class="campo seg" style="margin-top:14px"><input id="dur" inputmode="numeric" maxlength="3" autocomplete="off" placeholder="23"><span>segundos</span></div>
+    <p class="dica" id="d-dur">Obrigatória. O vídeo não passa desse tempo.</p>
+    <div class="campo seg"><input id="dur" inputmode="numeric" maxlength="3" autocomplete="off" required aria-describedby="d-dur"><span>segundos</span></div>
   </section>
   <section data-t="louvor" hidden>
     <label class="h2" for="letra">Letra do trecho</label>
@@ -101,6 +117,7 @@ textarea.curta{min-height:104px}.seg{display:flex;align-items:center;max-width:2
     <label class="h2" for="dest">Palavras em destaque</label>
     <p class="dica" id="d-dest">Opcional. Elas aparecem maiores na tela.</p>
     <div class="campo"><input id="dest" maxlength="200" autocomplete="off" placeholder="promessas, amor" aria-describedby="d-dest"></div>
+    <label class="marca"><input type="checkbox" id="auto"><span>Escolha as palavras para mim</span></label>
   </section>
   <section data-t="louvor palavra chamada" hidden>
     <label class="h2" for="trecho">Onde está esse trecho?</label>
@@ -129,9 +146,7 @@ textarea.curta{min-height:104px}.seg{display:flex;align-items:center;max-width:2
       <li><button type="button" class="ver" aria-label="Ver maior: Texto subindo com desfoque"><video src="subindo.mp4?v=2" poster="subindo.jpg?v=2" muted loop playsinline preload="none"></video></button><button type="button" class="copia" aria-label="Copiar: Texto subindo com desfoque"><span>Texto subindo com desfoque</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg></button></li>
       <li><button type="button" class="ver" aria-label="Ver maior: Texto com flash"><video src="piscando.mp4?v=2" poster="piscando.jpg?v=2" muted loop playsinline preload="none"></video></button><button type="button" class="copia" aria-label="Copiar: Texto com flash"><span>Texto com flash</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg></button></li>
       <li><button type="button" class="ver" aria-label="Ver maior: Fade com desfoque"><video src="desfoque.mp4?v=2" poster="desfoque.jpg?v=2" muted loop playsinline preload="none"></video></button><button type="button" class="copia" aria-label="Copiar: Fade com desfoque"><span>Fade com desfoque</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg></button></li>
-      <li><button type="button" class="ver" aria-label="Ver maior: Palavra colorida"><video src="colorida.mp4?v=2" poster="colorida.jpg?v=2" muted loop playsinline preload="none"></video></button><button type="button" class="copia" aria-label="Copiar: Palavra colorida"><span>Palavra colorida</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg></button></li>
       <li><button type="button" class="ver" aria-label="Ver maior: Máquina de escrever"><video src="maquina.mp4?v=2" poster="maquina.jpg?v=2" muted loop playsinline preload="none"></video></button><button type="button" class="copia" aria-label="Copiar: Máquina de escrever"><span>Máquina de escrever</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg></button></li>
-      <li><button type="button" class="ver" aria-label="Ver maior: Marca-texto"><video src="marca.mp4?v=2" poster="marca.jpg?v=2" muted loop playsinline preload="none"></video></button><button type="button" class="copia" aria-label="Copiar: Marca-texto"><span>Marca-texto</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg></button></li>
       <li><button type="button" class="ver" aria-label="Ver maior: Contorno que preenche"><video src="contorno.mp4?v=2" poster="contorno.jpg?v=2" muted loop playsinline preload="none"></video></button><button type="button" class="copia" aria-label="Copiar: Contorno que preenche"><span>Contorno que preenche</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg></button></li>
       <li><button type="button" class="ver" aria-label="Ver maior: Letras que se juntam"><video src="junta.mp4?v=2" poster="junta.jpg?v=2" muted loop playsinline preload="none"></video></button><button type="button" class="copia" aria-label="Copiar: Letras que se juntam"><span>Letras que se juntam</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg></button></li>
       <li><button type="button" class="ver" aria-label="Ver maior: Texto revelado"><video src="revela.mp4?v=2" poster="revela.jpg?v=2" muted loop playsinline preload="none"></video></button><button type="button" class="copia" aria-label="Copiar: Texto revelado"><span>Texto revelado</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg></button></li>
@@ -176,18 +191,30 @@ async function chama(d, tentativas) {
 const tipo = () => (document.querySelector('[name=tipo]:checked') || {}).value, NOME = { louvor: 'Louvor', palavra: 'Palavra', comunhao: 'Comunhão', chamada: 'Chamada', outro: 'Outro' };
 // cada campo só entra no prompt se estiver aparecendo para aquele tipo de vídeo
 const CAMPOS = [['dur', 'Duração máxima', ' segundos'], ['letra', 'Letra do trecho'], ['fala', 'Parte da fala'], ['frase', 'Frase na tela'], ['dados', 'Não pode faltar'], ['dest', 'Palavras em destaque'], ['trecho', 'Onde está o trecho']];
-const val = i => $(i).closest('section').hidden ? '' : $(i).value.trim();
+const val = i => $(i).closest('section').hidden ? '' : i === 'dest' && $('auto').checked ? 'escolha por mim' : $(i).value.trim();
 const mudaTipo = () => document.querySelectorAll('[data-t]').forEach(s => { s.hidden = !tipo() || !s.dataset.t.split(' ').includes(tipo()); });
-$('f').oninput = () => { id = null; mudaTipo(); }; mudaTipo();
+const mudaAuto = () => { const a = $('auto').checked; $('dest').disabled = a; $('dest').parentNode.classList.toggle('para', a); };
+// o erro aparece junto do campo, e some quando a pessoa corrige
+function limpaErro() { document.querySelectorAll('.falta').forEach(x => x.remove()); document.querySelectorAll('.ruim').forEach(x => x.classList.remove('ruim')); document.querySelectorAll('[aria-invalid]').forEach(x => { x.removeAttribute('aria-invalid'); if (x.dataset.d !== undefined) { x.dataset.d ? x.setAttribute('aria-describedby', x.dataset.d) : x.removeAttribute('aria-describedby'); } }); aviso(); }
+function falta(el, m) {
+  const p = document.createElement('p'), c = el.closest('.campo') || el.closest('.tipos'); p.className = 'falta'; p.id = 'falta'; p.textContent = m; c.after(p); if (c.matches('.campo')) c.classList.add('ruim');
+  el.dataset.d = el.dataset.d ?? (el.getAttribute('aria-describedby') || ''); el.setAttribute('aria-describedby', (el.dataset.d + ' falta').trim()); el.setAttribute('aria-invalid', 'true');
+  aviso('Falta um campo. Veja o aviso em vermelho acima.', true); el.focus({ preventScroll: true }); el.closest('section,fieldset').scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
+}
+$('f').oninput = () => { id = null; mudaTipo(); mudaAuto(); limpaErro(); }; mudaTipo(); mudaAuto();
 const monta = t => ['Tipo: ' + NOME[tipo()], ...CAMPOS.filter(c => val(c[0])).map(c => c[1] + ': ' + (val(c[0]).includes('\n') ? '\n' : '') + val(c[0]) + (c[2] || ''))].join('\n') + (t ? '\n\nPrompt: ' + t : '');
 // andamento: guarda neste aparelho os últimos pedidos e pergunta a porcentagem enquanto a página está aberta
 const ETAPA = { fila: 'Na fila, esperando a edição começar', preparando: 'Preparando os clipes', analisando: 'Escolhendo os melhores trechos', montando: 'Montando o vídeo', finalizando: 'Finalizando em alta qualidade', pronto: 'Pronto. Já está na pasta 2 - Prontos', problema: 'Parou por um problema. Fale com quem cuida dos Stories' };
-let meus = []; try { meus = JSON.parse(localStorage.meus || '[]').filter(m => Date.now() - m.t < 6048e5 && !(m.fim && Date.now() - m.fim > 864e5)); } catch (e) {}
+let pastas = {}; try { pastas = JSON.parse(localStorage.pastas || '{}'); } catch (e) {}
+function poePastas() { if (!pastas.entrada) return; $('entrada').href = pastas.entrada; $('prontos0').href = $('prontos').href = pastas.prontos; show('ep', false); pintaMeus(); }
+let meus = []; try { meus = JSON.parse(localStorage.meus || '[]').filter(m => Date.now() - m.t < 6048e5); } catch (e) {}
 const guarda = () => { try { localStorage.meus = JSON.stringify(meus); } catch (e) {} };
 function pintaMeus() {
   show('meus', meus.length); const ul = $('meus').querySelector('ul');
-  meus.forEach((m, i) => { let li = ul.children[i]; if (!li) { li = document.createElement('li'); li.innerHTML = '<div class="l"><span class="n"></span><span class="p"></span></div><progress max="100"></progress><div class="e"></div>'; ul.append(li); }
-    const [n, p, b, e] = [li.querySelector('.n'), li.querySelector('.p'), li.querySelector('progress'), li.querySelector('.e')]; n.textContent = m.pasta; p.textContent = (m.p || 0) + '%'; b.value = m.p || 0; b.setAttribute('aria-label', 'Andamento de ' + m.pasta); e.textContent = ETAPA[m.etapa] || ETAPA.fila; });
+  meus.forEach((m, i) => { let li = ul.children[i]; if (!li) { li = document.createElement('li'); li.innerHTML = '<div class="l"><span class="n"></span><span class="p"></span></div><progress max="100"></progress><div class="e"></div><div class="a"><a target="_blank" rel="noopener">Abrir a pasta</a><button type="button">Dispensar</button></div>'; ul.append(li); }
+    const [n, p, b, e] = [li.querySelector('.n'), li.querySelector('.p'), li.querySelector('progress'), li.querySelector('.e')]; n.textContent = m.pasta; p.textContent = (m.p || 0) + '%'; b.value = m.p || 0; b.setAttribute('aria-label', 'Andamento de ' + m.pasta); e.textContent = ETAPA[m.etapa] || ETAPA.fila;
+    const a = li.querySelector('.a'), l = a.firstChild, d = a.lastChild; a.hidden = m.etapa !== 'pronto' && m.etapa !== 'problema'; l.hidden = m.etapa !== 'pronto' || !pastas.prontos; if (pastas.prontos) l.href = pastas.prontos;
+    d.setAttribute('aria-label', 'Dispensar ' + m.pasta); d.onclick = () => { meus = meus.filter(x => x !== m); guarda(); pintaMeus(); diz('Pedido dispensado. O vídeo continua no Drive.'); if (meus.length) $('mh').focus(); }; });
   while (ul.children.length > meus.length) ul.lastChild.remove();
 }
 let relogio;
@@ -201,26 +228,28 @@ document.addEventListener('visibilitychange', pergunta);
 $('f').onsubmit = async e => {
   e.preventDefault(); if (enviando) return;
   const pasta = $('pasta').value.trim(), texto = $('texto').value.trim();
-  if (!pasta) { $('pasta').focus(); return aviso('Escreva o nome da pasta que você criou no Drive.', true); }
-  if (!tipo()) { document.querySelector('[name=tipo]').focus(); return aviso('Marque de que é o vídeo.', true); }
-  if (!/^[1-9]\d*$/.test(val('dur'))) { $('dur').focus(); return aviso('Escreva a duração máxima em segundos, só o número.', true); }
-  for (const [i, m] of [['letra', 'Escreva a letra do trecho.'], ['fala', 'Escreva que parte da fala você quer.'], ['frase', 'Escreva a frase que aparece na tela.']]) if (!$(i).closest('section').hidden && !val(i)) { $(i).focus(); return aviso(m, true); }
-  if (!texto && tipo() === 'outro') { $('texto').focus(); return aviso('Escreva o seu prompt.', true); }
-  enviando = true; $('env').disabled = true; $('env').textContent = 'Enviando…'; aviso(); id = id || Array.from(crypto.getRandomValues(new Uint8Array(12)), b => b.toString(16).padStart(2, '0')).join('');
+  limpaErro();
+  if (!pasta) return falta($('pasta'), 'Escreva o nome da pasta que você criou no Drive.');
+  if (!tipo()) return falta(document.querySelector('[name=tipo]'), 'Marque de que é o vídeo.');
+  if (!/^[1-9]\d*$/.test(val('dur'))) return falta($('dur'), 'Escreva a duração em segundos, só o número.');
+  for (const [i, m] of [['letra', 'Escreva a letra do trecho.'], ['fala', 'Escreva que parte da fala você quer.'], ['frase', 'Escreva a frase que aparece na tela.']]) if (!$(i).closest('section').hidden && !val(i)) return falta($(i), m);
+  if (!texto && tipo() === 'outro') return falta($('texto'), 'Escreva o seu prompt.');
+  enviando = true; $('env').disabled = true; $('env').textContent = 'Enviando…'; $('env').setAttribute('aria-busy', 'true'); id = id || Array.from(crypto.getRandomValues(new Uint8Array(12)), b => b.toString(16).padStart(2, '0')).join('');
   try {
     const r = await chama({ acao: 'pedido', id, pasta, texto: monta(texto) }, 3);
     if (!r.ok) throw new Error(r.erro || 'Não deu certo. Tente de novo.');
     meus.unshift({ id, pasta, t: Date.now(), p: 0, etapa: 'fila' }); meus = meus.slice(0, 5); guarda(); $('v2').append($('meus')); pintaMeus(); relogio = setTimeout(pergunta, 5000);
     $('fp').textContent = pasta; $('f').hidden = true; $('fim').hidden = false; scrollTo(0, 0); $('fh').focus();
   } catch (x) { aviso(x.message, true); }
-  enviando = false; $('env').disabled = false; $('env').textContent = 'Enviar prompt';
+  enviando = false; $('env').disabled = false; $('env').textContent = 'Enviar prompt'; $('env').removeAttribute('aria-busy');
 };
-$('outro').onclick = () => { $('f').reset(); mudaTipo(); $('v1').append($('meus')); id = null; aviso(); $('fim').hidden = true; $('f').hidden = false; scrollTo(0, 0); $('pasta').focus(); };
+$('outro').onclick = () => { $('f').reset(); mudaTipo(); mudaAuto(); $('v1').append($('meus')); id = null; aviso(); $('fim').hidden = true; $('f').hidden = false; scrollTo(0, 0); $('pasta').focus(); };
 const am = [...document.querySelectorAll('.amostras .ver')];
 am.forEach(b => b.onclick = () => { const m = $('maior'), v = m.firstChild; v.src = b.firstChild.src; v.poster = b.firstChild.poster; m.children[1].textContent = b.nextSibling.textContent; m.showModal(); v.play().catch(() => {}); });
 $('maior').onclick = () => $('maior').close(); $('maior').onclose = () => $('maior').firstChild.pause();
 if (matchMedia('(prefers-reduced-motion:reduce)').matches) {} else { const ol = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause()), { rootMargin: '80px' }); am.forEach(b => ol.observe(b.firstChild)); }
 let some;
+function diz(t) { $('copiado').textContent = t; show('copiado', true); clearTimeout(some); some = setTimeout(() => show('copiado', false), 2600); }
 async function copia(t) {
   try { await navigator.clipboard.writeText(t); return true; } catch (e) {}   // navegador do WhatsApp/Instagram pode recusar: tenta do jeito antigo
   const c = document.createElement('textarea'); c.value = t; c.readOnly = true; c.style.cssText = 'position:fixed;top:0;opacity:0'; document.body.append(c); c.select(); c.setSelectionRange(0, t.length);
@@ -228,11 +257,19 @@ async function copia(t) {
 }
 document.querySelectorAll('.copia').forEach(b => b.onclick = async () => {
   const t = b.textContent.trim(), ok = await copia(t);
-  $('copiado').textContent = ok ? `“${t}” copiado. Agora é só colar no prompt.` : 'Não consegui copiar. Escreva o nome no prompt.'; show('copiado', true); clearTimeout(some); some = setTimeout(() => show('copiado', false), 2600);
+  diz(ok ? `“${t}” copiado. Agora é só colar no prompt.` : 'Não consegui copiar. Escreva o nome no prompt.');
 });
 onbeforeunload = e => { if (enviando) { e.preventDefault(); e.returnValue = ''; } };
 if (!k) { aviso('Falta a chave no link. Abra o link completo que você recebeu.', true); $('env').disabled = true; }
-else pintaMeus(), pergunta(), chama({ acao: 'pastas' }, 2).then(r => { if (r.chave === false) { aviso(r.erro, true); $('env').disabled = true; return; } if (r.entrada) { $('entrada').href = r.entrada; show('entrada', true); $('prontos').href = r.prontos; } }).catch(() => {});
+else pintaMeus(), poePastas(), pergunta(), buscaPastas();
+function buscaPastas() {
+  show('ep', false);
+  chama({ acao: 'pastas' }, 2).then(r => {
+    if (r.chave === false) { aviso(r.erro, true); $('env').disabled = true; pastas = {}; try { delete localStorage.pastas; } catch (e) {} ['entrada', 'prontos0', 'prontos'].forEach(i => $(i).removeAttribute('href')); return; }
+    if (!r.entrada) throw 0; pastas = { entrada: r.entrada, prontos: r.prontos }; try { localStorage.pastas = JSON.stringify(pastas); } catch (e) {} poePastas();
+  }).catch(() => show('ep', !pastas.entrada));
+}
+$('denovo').onclick = buscaPastas;
 </script>
 </body>
 </html>
