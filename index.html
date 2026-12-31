@@ -33,9 +33,11 @@ button svg{width:20px;height:20px;flex:none}
 .enviar{width:100%;min-height:62px;border-radius:16px;background:#fff;color:#0c1116;font-size:19px;font-weight:800;letter-spacing:-.01em}
 .enviar:hover{background:#dfe4e8}.enviar:disabled{opacity:.55;cursor:default}
 .amostras{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 10px;margin:14px 0 0;padding:0;list-style:none}
-.amostras button{display:block;width:100%;min-height:0;padding:0;background:none;border-radius:10px;text-align:left}
+.amostras .ver{display:block;width:100%;min-height:0;padding:0;background:none;border-radius:10px}
 .amostras video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:10px;background:var(--campo)}
-.amostras span{display:block;margin-top:8px;font-size:14px;line-height:1.3;color:var(--luz)}
+.amostras .copia{width:100%;min-height:44px;margin-top:2px;padding:8px 0;background:none;border-radius:8px;align-items:flex-start;justify-content:space-between;gap:6px;text-align:left;font-size:14px;line-height:1.3}
+.amostras .copia:hover{color:var(--azul)}.amostras .copia svg{width:16px;height:16px;margin-top:1px;color:var(--azul)}
+#copiado{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);width:max-content;max-width:calc(100vw - 40px);padding:14px 20px;border-radius:14px;background:#fff;color:#0c1116;font-weight:600;font-size:15px;line-height:1.35;text-align:center}
 #maior{border:0;padding:0;background:none;color:var(--luz);margin:auto;max-width:none;max-height:none;text-align:center;font-weight:600;cursor:pointer}#maior::backdrop{background:#000c}
 #maior video{display:block;height:min(76svh,142vw);aspect-ratio:9/16;border-radius:16px;margin:0 auto 14px}
 #msg{min-height:26px;margin:16px 0 0;color:var(--meio)}#msg.e{color:var(--erro);font-weight:600}
@@ -57,20 +59,20 @@ button svg{width:20px;height:20px;flex:none}
   </section>
   <section>
     <h2>Transições</h2>
-    <p class="dica">Gostou de alguma? Escreva o nome dela no prompt. Toque para ver maior.</p>
+    <p class="dica">Toque no vídeo para ver maior. Toque no nome para copiar e colar no prompt.</p>
     <ul class="amostras">
-      <li><button type="button"><video src="quadrado.mp4?v=2" poster="quadrado.jpg?v=2" autoplay muted loop playsinline preload="metadata"></video><span>Máscara de quadrado invertida</span></button></li>
-      <li><button type="button"><video src="objeto.mp4?v=2" poster="objeto.jpg?v=2" autoplay muted loop playsinline preload="metadata"></video><span>Flash com máscara de objeto</span></button></li>
-      <li><button type="button"><video src="flash.mp4?v=2" poster="flash.jpg?v=2" autoplay muted loop playsinline preload="metadata"></video><span>Flash rápido</span></button></li>
+      <li><button type="button" class="ver" aria-label="Ver maior: Máscara de quadrado invertida"><video src="quadrado.mp4?v=2" poster="quadrado.jpg?v=2" autoplay muted loop playsinline preload="metadata"></video></button><button type="button" class="copia" aria-label="Copiar: Máscara de quadrado invertida"><span>Máscara de quadrado invertida</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg></button></li>
+      <li><button type="button" class="ver" aria-label="Ver maior: Flash com máscara de objeto"><video src="objeto.mp4?v=2" poster="objeto.jpg?v=2" autoplay muted loop playsinline preload="metadata"></video></button><button type="button" class="copia" aria-label="Copiar: Flash com máscara de objeto"><span>Flash com máscara de objeto</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg></button></li>
+      <li><button type="button" class="ver" aria-label="Ver maior: Flash rápido"><video src="flash.mp4?v=2" poster="flash.jpg?v=2" autoplay muted loop playsinline preload="metadata"></video></button><button type="button" class="copia" aria-label="Copiar: Flash rápido"><span>Flash rápido</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg></button></li>
     </ul>
   </section>
   <section>
     <h2>Efeitos de texto</h2>
-    <p class="dica">Escreva no prompt o nome do efeito e a frase que vai aparecer.</p>
+    <p class="dica">Copie o nome, cole no prompt e escreva a frase que vai aparecer.</p>
     <ul class="amostras">
-      <li><button type="button"><video src="subindo.mp4?v=2" poster="subindo.jpg?v=2" autoplay muted loop playsinline preload="metadata"></video><span>Texto subindo com desfoque</span></button></li>
-      <li><button type="button"><video src="piscando.mp4?v=2" poster="piscando.jpg?v=2" autoplay muted loop playsinline preload="metadata"></video><span>Texto com flash</span></button></li>
-      <li><button type="button"><video src="desfoque.mp4?v=2" poster="desfoque.jpg?v=2" autoplay muted loop playsinline preload="metadata"></video><span>Fade com desfoque</span></button></li>
+      <li><button type="button" class="ver" aria-label="Ver maior: Texto subindo com desfoque"><video src="subindo.mp4?v=2" poster="subindo.jpg?v=2" autoplay muted loop playsinline preload="metadata"></video></button><button type="button" class="copia" aria-label="Copiar: Texto subindo com desfoque"><span>Texto subindo com desfoque</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg></button></li>
+      <li><button type="button" class="ver" aria-label="Ver maior: Texto com flash"><video src="piscando.mp4?v=2" poster="piscando.jpg?v=2" autoplay muted loop playsinline preload="metadata"></video></button><button type="button" class="copia" aria-label="Copiar: Texto com flash"><span>Texto com flash</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg></button></li>
+      <li><button type="button" class="ver" aria-label="Ver maior: Fade com desfoque"><video src="desfoque.mp4?v=2" poster="desfoque.jpg?v=2" autoplay muted loop playsinline preload="metadata"></video></button><button type="button" class="copia" aria-label="Copiar: Fade com desfoque"><span>Fade com desfoque</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg></button></li>
     </ul>
   </section>
   <section>
@@ -90,6 +92,7 @@ button svg{width:20px;height:20px;flex:none}
   <button class="enviar" id="outro">Enviar outro prompt</button>
 </div>
 </main>
+<div id="copiado" role="status" hidden></div>
 <dialog id="maior"><video muted loop playsinline></video><span></span><br><button type="button" style="margin-top:14px">Fechar</button></dialog>
 <script>
 const API = 'https://script.google.com/macros/s/AKfycbx_XfgkeuzANok86wfS8ikKBA59ze8zygH9ugnVhHu03bdidXhMjhg0d3x_mdYrV0ScDg/exec', $ = i => document.getElementById(i);
@@ -122,10 +125,20 @@ $('f').onsubmit = async e => {
   enviando = false; $('env').disabled = false; $('env').textContent = 'Enviar prompt';
 };
 $('outro').onclick = () => { $('pasta').value = $('texto').value = ''; id = null; aviso(); $('fim').hidden = true; $('f').hidden = false; scrollTo(0, 0); $('pasta').focus(); };
-const am = [...document.querySelectorAll('.amostras button')];
-am.forEach(b => b.onclick = () => { const m = $('maior'), v = m.firstChild; v.src = b.firstChild.src; v.poster = b.firstChild.poster; m.children[1].textContent = b.textContent; m.showModal(); v.play().catch(() => {}); });
+const am = [...document.querySelectorAll('.amostras .ver')];
+am.forEach(b => b.onclick = () => { const m = $('maior'), v = m.firstChild; v.src = b.firstChild.src; v.poster = b.firstChild.poster; m.children[1].textContent = b.nextSibling.textContent; m.showModal(); v.play().catch(() => {}); });
 $('maior').onclick = () => $('maior').close(); $('maior').onclose = () => $('maior').firstChild.pause();
 if (matchMedia('(prefers-reduced-motion:reduce)').matches) am.forEach(b => { b.firstChild.autoplay = false; b.firstChild.pause(); });
+let some;
+async function copia(t) {
+  try { await navigator.clipboard.writeText(t); return true; } catch (e) {}   // navegador do WhatsApp/Instagram pode recusar: tenta do jeito antigo
+  const c = document.createElement('textarea'); c.value = t; c.readOnly = true; c.style.cssText = 'position:fixed;top:0;opacity:0'; document.body.append(c); c.select(); c.setSelectionRange(0, t.length);
+  let ok = false; try { ok = document.execCommand('copy'); } catch (e) {} c.remove(); return ok;
+}
+document.querySelectorAll('.copia').forEach(b => b.onclick = async () => {
+  const t = b.textContent.trim(), ok = await copia(t);
+  $('copiado').textContent = ok ? `“${t}” copiado. Agora é só colar no prompt.` : 'Não consegui copiar. Escreva o nome no prompt.'; show('copiado', true); clearTimeout(some); some = setTimeout(() => show('copiado', false), 2600);
+});
 onbeforeunload = e => { if (enviando) { e.preventDefault(); e.returnValue = ''; } };
 if (!k) { aviso('Falta a chave no link. Abra o link completo que você recebeu.', true); $('env').disabled = true; }
 else chama({ acao: 'pastas' }, 2).then(r => { if (r.chave === false) { aviso(r.erro, true); $('env').disabled = true; return; } if (r.entrada) { $('entrada').href = r.entrada; show('entrada', true); $('prontos').href = r.prontos; } }).catch(() => {});
