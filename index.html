@@ -90,8 +90,8 @@ textarea.curta{min-height:104px}.seg{display:flex;align-items:center;max-width:2
   </fieldset>
   <section>
     <label class="h2" for="dur">Duração máxima</label>
-    <p class="dica" id="d-dur">Obrigatória. O vídeo não passa desse tempo.</p>
-    <div class="campo seg"><input id="dur" inputmode="numeric" maxlength="3" autocomplete="off" required aria-describedby="d-dur"><span>segundos</span></div>
+    <p class="dica" id="d-dur">Opcional. Se não souber, deixe em branco e o vídeo fica do tamanho do trecho.</p>
+    <div class="campo seg"><input id="dur" inputmode="numeric" maxlength="3" autocomplete="off" aria-describedby="d-dur"><span>segundos</span></div>
   </section>
   <section data-t="louvor" hidden>
     <label class="h2" for="letra">Letra do trecho</label>
@@ -202,7 +202,7 @@ function falta(el, m) {
   aviso('Falta um campo. Veja o aviso em vermelho acima.', true); el.focus({ preventScroll: true }); el.closest('section,fieldset').scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
 }
 $('f').oninput = () => { id = null; mudaTipo(); mudaAuto(); limpaErro(); }; mudaTipo(); mudaAuto();
-const monta = t => ['Tipo: ' + NOME[tipo()], ...CAMPOS.filter(c => val(c[0])).map(c => c[1] + ': ' + (val(c[0]).includes('\n') ? '\n' : '') + val(c[0]) + (c[2] || ''))].join('\n') + (t ? '\n\nPrompt: ' + t : '');
+const monta = t => ['Tipo: ' + NOME[tipo()], ...(val('dur') ? [] : ['Duração máxima: não informada, usar o tamanho do trecho']), ...CAMPOS.filter(c => val(c[0])).map(c => c[1] + ': ' + (val(c[0]).includes('\n') ? '\n' : '') + val(c[0]) + (c[2] || ''))].join('\n') + (t ? '\n\nPrompt: ' + t : '');
 // andamento: guarda neste aparelho os últimos pedidos e pergunta a porcentagem enquanto a página está aberta
 const ETAPA = { fila: 'Na fila, esperando a edição começar', preparando: 'Preparando os clipes', analisando: 'Escolhendo os melhores trechos', montando: 'Montando o vídeo', finalizando: 'Finalizando em alta qualidade', pronto: 'Pronto. Já está na pasta 2 - Prontos', problema: 'Parou por um problema. Fale com quem cuida dos Stories' };
 let pastas = {}; try { pastas = JSON.parse(localStorage.pastas || '{}'); } catch (e) {}
@@ -231,7 +231,7 @@ $('f').onsubmit = async e => {
   limpaErro();
   if (!pasta) return falta($('pasta'), 'Escreva o nome da pasta que você criou no Drive.');
   if (!tipo()) return falta(document.querySelector('[name=tipo]'), 'Marque de que é o vídeo.');
-  if (!/^[1-9]\d*$/.test(val('dur'))) return falta($('dur'), 'Escreva a duração em segundos, só o número.');
+  if (val('dur') && !/^[1-9]\d*$/.test(val('dur'))) return falta($('dur'), 'Escreva só o número de segundos, ou deixe em branco.');
   for (const [i, m] of [['letra', 'Escreva a letra do trecho.'], ['fala', 'Escreva que parte da fala você quer.'], ['frase', 'Escreva a frase que aparece na tela.']]) if (!$(i).closest('section').hidden && !val(i)) return falta($(i), m);
   if (!texto && tipo() === 'outro') return falta($('texto'), 'Escreva o seu prompt.');
   enviando = true; $('env').disabled = true; $('env').textContent = 'Enviando…'; $('env').setAttribute('aria-busy', 'true'); id = id || Array.from(crypto.getRandomValues(new Uint8Array(12)), b => b.toString(16).padStart(2, '0')).join('');
