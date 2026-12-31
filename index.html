@@ -34,9 +34,10 @@ button svg{width:20px;height:20px;flex:none}
 .enviar:hover{background:#dfe4e8}.enviar:disabled{opacity:.55;cursor:default}
 .amostras{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 10px;margin:14px 0 0;padding:0;list-style:none}
 .amostras button{display:block;width:100%;min-height:0;padding:0;background:none;border-radius:10px;text-align:left}
-.amostras video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;background:var(--campo)}
+.amostras video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:10px;background:var(--campo)}
 .amostras span{display:block;margin-top:8px;font-size:14px;line-height:1.3;color:var(--luz)}
-.amostras .g{grid-column:1/-1;order:-1}.amostras .g span{font-size:17px}
+#maior{border:0;padding:0;background:none;color:var(--luz);margin:auto;max-width:none;max-height:none;text-align:center;font-weight:600;cursor:pointer}#maior::backdrop{background:#000c}
+#maior video{display:block;height:min(76svh,142vw);aspect-ratio:9/16;border-radius:16px;margin:0 auto 14px}
 #msg{min-height:26px;margin:16px 0 0;color:var(--meio)}#msg.e{color:var(--erro);font-weight:600}
 #fim dl{margin:0 0 36px;border-top:1px solid var(--linha)}#fim div.r{padding:16px 0;border-bottom:1px solid var(--linha)}dt{font-size:15px;color:var(--meio)}dd{margin:2px 0 0;font-size:20px;font-weight:600;overflow-wrap:anywhere}
 #fim .dica{font-size:17px;margin-bottom:24px}
@@ -58,9 +59,18 @@ button svg{width:20px;height:20px;flex:none}
     <h2>Transições</h2>
     <p class="dica">Gostou de alguma? Escreva o nome dela no prompt. Toque para ver maior.</p>
     <ul class="amostras">
-      <li><button type="button" aria-expanded="false"><video src="quadrado.mp4" poster="quadrado.jpg" autoplay muted loop playsinline preload="metadata"></video><span>Máscara de quadrado invertida</span></button></li>
-      <li><button type="button" aria-expanded="false"><video src="objeto.mp4" poster="objeto.jpg" autoplay muted loop playsinline preload="metadata"></video><span>Flash com máscara de objeto</span></button></li>
-      <li><button type="button" aria-expanded="false"><video src="flash.mp4" poster="flash.jpg" autoplay muted loop playsinline preload="metadata"></video><span>Flash rápido</span></button></li>
+      <li><button type="button"><video src="quadrado.mp4?v=2" poster="quadrado.jpg?v=2" autoplay muted loop playsinline preload="metadata"></video><span>Máscara de quadrado invertida</span></button></li>
+      <li><button type="button"><video src="objeto.mp4?v=2" poster="objeto.jpg?v=2" autoplay muted loop playsinline preload="metadata"></video><span>Flash com máscara de objeto</span></button></li>
+      <li><button type="button"><video src="flash.mp4?v=2" poster="flash.jpg?v=2" autoplay muted loop playsinline preload="metadata"></video><span>Flash rápido</span></button></li>
+    </ul>
+  </section>
+  <section>
+    <h2>Efeitos de texto</h2>
+    <p class="dica">Escreva no prompt o nome do efeito e a frase que vai aparecer.</p>
+    <ul class="amostras">
+      <li><button type="button"><video src="subindo.mp4?v=2" poster="subindo.jpg?v=2" autoplay muted loop playsinline preload="metadata"></video><span>Texto subindo com desfoque</span></button></li>
+      <li><button type="button"><video src="piscando.mp4?v=2" poster="piscando.jpg?v=2" autoplay muted loop playsinline preload="metadata"></video><span>Texto com flash</span></button></li>
+      <li><button type="button"><video src="desfoque.mp4?v=2" poster="desfoque.jpg?v=2" autoplay muted loop playsinline preload="metadata"></video><span>Fade com desfoque</span></button></li>
     </ul>
   </section>
   <section>
@@ -80,6 +90,7 @@ button svg{width:20px;height:20px;flex:none}
   <button class="enviar" id="outro">Enviar outro prompt</button>
 </div>
 </main>
+<dialog id="maior"><video muted loop playsinline></video><span></span><br><button type="button" style="margin-top:14px">Fechar</button></dialog>
 <script>
 const API = 'https://script.google.com/macros/s/AKfycbx_XfgkeuzANok86wfS8ikKBA59ze8zygH9ugnVhHu03bdidXhMjhg0d3x_mdYrV0ScDg/exec', $ = i => document.getElementById(i);
 let k = new URLSearchParams(location.hash.slice(1)).get('k');
@@ -112,7 +123,8 @@ $('f').onsubmit = async e => {
 };
 $('outro').onclick = () => { $('pasta').value = $('texto').value = ''; id = null; aviso(); $('fim').hidden = true; $('f').hidden = false; scrollTo(0, 0); $('pasta').focus(); };
 const am = [...document.querySelectorAll('.amostras button')];
-am.forEach(b => b.onclick = () => { const v = !b.parentNode.classList.contains('g'); am.forEach(x => { const g = v && x === b; x.parentNode.classList.toggle('g', g); x.setAttribute('aria-expanded', g); }); b.firstChild.play().catch(() => {}); });
+am.forEach(b => b.onclick = () => { const m = $('maior'), v = m.firstChild; v.src = b.firstChild.src; v.poster = b.firstChild.poster; m.children[1].textContent = b.textContent; m.showModal(); v.play().catch(() => {}); });
+$('maior').onclick = () => $('maior').close(); $('maior').onclose = () => $('maior').firstChild.pause();
 if (matchMedia('(prefers-reduced-motion:reduce)').matches) am.forEach(b => { b.firstChild.autoplay = false; b.firstChild.pause(); });
 onbeforeunload = e => { if (enviando) { e.preventDefault(); e.returnValue = ''; } };
 if (!k) { aviso('Falta a chave no link. Abra o link completo que você recebeu.', true); $('env').disabled = true; }
